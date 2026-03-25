@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-Bond Coffee | Bay Ridge, Brooklyn</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-dark: #161413;
+            --bg-cream: #F9F6F0;
+            --accent-burgundy: #7A2E39;
+            --accent-hover: #5C2028;
+            --text-light: #F9F6F0;
+            --text-dark: #161413;
+            --text-muted-light: rgba(249, 246, 240, 0.7);
+            --text-muted-dark: rgba(22, 20, 19, 0.7);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            --spacing-section: 6rem 5%;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.2; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Typography Utilities */
+        .subtitle {
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
+            font-weight: 500; color: var(--accent-burgundy); margin-bottom: 1rem; display: block;
+        }
+        .text-light .subtitle { color: var(--accent-burgundy); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 0.8rem 2rem; border-radius: 50px;
+            font-size: 0.9rem; font-weight: 500; transition: var(--transition);
+            cursor: pointer; border: 1px solid transparent;
+        }
+        .btn-primary { background-color: var(--accent-burgundy); color: var(--text-light); }
+        .btn-primary:hover {
+            background-color: var(--accent-hover); transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(122, 46, 57, 0.2);
+        }
+        .btn-ghost { background-color: transparent; color: var(--text-light); border-color: rgba(249, 246, 240, 0.3); }
+        .btn-ghost:hover {
+            border-color: var(--text-light); background-color: rgba(249, 246, 240, 0.05);
+            transform: translateY(-2px);
+        }
+        .btn-ghost-dark { background-color: transparent; color: var(--text-dark); border-color: rgba(22, 20, 19, 0.3); }
+        .btn-ghost-dark:hover {
+            border-color: var(--text-dark); background-color: rgba(22, 20, 19, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition); color: var(--text-light);
+        }
+        nav.scrolled {
+            background: rgba(22, 20, 19, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 1rem 5%; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--accent-burgundy); }
+
+        /* Hero Section */
+        #home {
+            height: 100vh; background-color: var(--bg-dark); color: var(--text-light);
+            display: flex; align-items: center; position: relative;
+        }
+        .hero-container { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+        .hero-content { padding: 0 10% 0 15%; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 1.5rem; }
+        .hero-content p { font-size: 1.1rem; color: var(--text-muted-light); margin-bottom: 2.5rem; max-width: 450px; }
+        .hero-actions { display: flex; gap: 1rem; }
+        .hero-image { position: relative; height: 100%; width: 100%; overflow: hidden; }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-image::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 15%; font-size: 0.8rem;
+            letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; opacity: 0.6;
+        }
+        .scroll-line { width: 40px; height: 1px; background-color: var(--text-light); }
+
+        /* About Section */
+        #about { padding: var(--spacing-section); background-color: var(--bg-cream); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .about-content h2 { font-size: 3rem; margin-bottom: 1.5rem; color: var(--text-dark); }
+        .about-content p { font-size: 1.1rem; color: var(--text-muted-dark); margin-bottom: 2rem; }
+        .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8); padding: 1.5rem; border-radius: var(--radius-md);
+            text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.03); transition: var(--transition);
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--accent-burgundy); }
+        .stat-card span { display: block; font-weight: 500; font-size: 0.95rem; color: var(--text-dark); }
+
+        /* Menu Section */
+        #menu { padding: var(--spacing-section); background-color: var(--bg-dark); color: var(--text-light); }
+        .section-header { text-align: center; margin-bottom: 4rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-muted-light); font-size: 1.1rem; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .menu-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem; border-radius: var(--radius-md); transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .menu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background-color: var(--accent-burgundy); transition: var(--transition); }
+        .menu-card:hover { background: rgba(255, 255, 255, 0.06); transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.1); }
+        .menu-card:hover::before { height: 100%; }
+        .menu-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-burgundy); margin-bottom: 0.5rem; display: block; }
+        .menu-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .menu-card p { font-size: 0.95rem; color: var(--text-muted-light); }
+
+        /* Experience Section */
+        #experience { padding: var(--spacing-section); background-color: var(--bg-cream); display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .experience-content h2 { font-size: 3rem; margin-bottom: 2rem; }
+        .quote-card { background: white; padding: 3rem; border-radius: var(--radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.05); margin-bottom: 2rem; border-left: 4px solid var(--accent-burgundy); }
+        .quote-card p { font-family: var(--font-heading); font-size: 1.8rem; font-style: italic; color: var(--text-dark); }
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .feature-item { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .feature-item::before { content: '•'; color: var(--accent-burgundy); font-size: 1.5rem; }
+        .experience-image img { border-radius: var(--radius-lg); height: 600px; object-fit: cover; width: 100%; }
+
+        /* Visit Section */
+        #visit { padding: var(--spacing-section); background-color: var(--bg-dark); color: var(--text-light); text-align: center; }
+        .visit-container { max-width: 800px; margin: 0 auto; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 4rem 2rem; border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+        .visit-container h2 { font-size: 3rem; margin-bottom: 1.5rem; }
+        .visit-details { margin-bottom: 2.5rem; font-size: 1.1rem; color: var(--text-muted-light); }
+        .visit-details p { margin-bottom: 0.5rem; }
+        .visit-actions { display: flex; justify-content: center; gap: 1rem; }
+
+        /* Footer */
+        footer { background-color: #0D0C0B; color: var(--text-muted-light); padding: 3rem 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .footer-logo { font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .footer-tagline { font-size: 0.85rem; }
+        .footer-links { display: flex; gap: 1.5rem; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--accent-burgundy); }
+
+        /* Animations */
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-container, #about, #experience { grid-template-columns: 1fr; }
+            .hero-content { padding: 0 5%; text-align: center; align-items: center; }
+            .hero-image { display: none; }
+            .hero-container { display: flex; background: linear-gradient(rgba(22, 20, 19, 0.8), rgba(22, 20, 19, 0.9)), url('https://s3-media0.fl.yelpcdn.com/bphoto/HN-QcMIcNBFhCeiQsd4iTA/o.jpg') center/cover; }
+            .scroll-indicator { left: 50%; transform: translateX(-50%); }
+            .hero-content p { text-align: center; }
+            .experience-image { order: -1; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">H-Bond.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#experience">Experience</a>
+            <a href="#visit" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">Visit Us</a>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-container">
+            <div class="hero-content animate-on-scroll">
+                <span class="subtitle">Bay Ridge, Brooklyn</span>
+                <h1>A quiet café with bold character.</h1>
+                <p>H-Bond Coffee is a cozy Brooklyn café serving espresso drinks, matcha, homemade pastries, sandwiches, and premium Colombian single-origin beans from Huila.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-primary">See Highlights</a>
+                    <a href="#visit" class="btn btn-ghost">Visit the Café</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://s3-media0.fl.yelpcdn.com/bphoto/HN-QcMIcNBFhCeiQsd4iTA/o.jpg" alt="H-Bond Coffee Storefront">
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            Scroll <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="about-image animate-on-scroll">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000" alt="Pouring Coffee">
+        </div>
+        <div class="about-content animate-on-scroll">
+            <span class="subtitle">Our Story</span>
+            <h2>A neighborhood coffee shop with real character.</h2>
+            <p>We believe in the power of a perfectly crafted cup. H-Bond Coffee was built to be a warm, cozy, and locally loved space that feels intimate and stylish—never overly commercial.</p>
+            <p>Whether you're stopping by for a morning espresso or settling in for a slow afternoon, everything we serve is carefully curated, highlighting our premium Colombian single-origin beans sourced straight from Huila.</p>
+            
+            <div class="stat-cards" style="margin-top: 2rem;">
+                <div class="stat-card">
+                    <span>Premium Colombian Beans</span>
+                </div>
+                <div class="stat-card">
+                    <span>Homemade Pastries</span>
+                </div>
+                <div class="stat-card">
+                    <span>Cozy Bay Ridge Café</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-header animate-on-scroll">
+            <span class="subtitle">Curated Menu</span>
+            <h2>Favorites worth coming back for.</h2>
+            <p>Handcrafted drinks and fresh homemade food, prepared with intention.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Signature Latte</span>
+                <h3>Tiramisu Latte</h3>
+                <p>A rich, dessert-inspired latte layered with espresso, mascarpone notes, and dusted cocoa.</p>
+            </div>
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Specialty</span>
+                <h3>Pistachio Latte</h3>
+                <p>Smooth espresso folded into creamy, nutty pistachio milk with a subtle sweet finish.</p>
+            </div>
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Tea & Matcha</span>
+                <h3>Matcha Latte</h3>
+                <p>Ceremonial grade matcha whisked to perfection and served over your choice of milk.</p>
+            </div>
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Signature Latte</span>
+                <h3>Salted Caramel Macchiato</h3>
+                <p>Bold espresso marked with velvety foam and a buttery salted caramel drizzle.</p>
+            </div>
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Bakery</span>
+                <h3>Fresh Pastries</h3>
+                <p>Homemade daily. Flaky, buttery, and the perfect pairing for a dark roast.</p>
+            </div>
+            <div class="menu-card animate-on-scroll">
+                <span class="menu-tag">Food</span>
+                <h3>Homemade Sandwiches</h3>
+                <p>Freshly prepared ingredients stacked on artisan bread, perfect for a quick, satisfying lunch.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="experience-content animate-on-scroll">
+            <span class="subtitle">The Atmosphere</span>
+            <h2>Small space, memorable atmosphere.</h2>
+            
+            <div class="quote-card">
+                <p>"Cozy, calm, and made for slow moments."</p>
+            </div>
+
+            <p style="color: var(--text-muted-dark); margin-bottom: 2rem;">H-Bond isn't just about the coffee; it's about the feeling of stepping away from the rush. We designed our shop to be a peaceful refuge—aesthetic, inviting, and perfect for catching up with a friend or diving into a good book.</p>
+
+            <div class="features-grid">
+                <div class="feature-item">Beautiful Lattes</div>
+                <div class="feature-item">Friendly Staff</div>
+                <div class="feature-item">Peaceful Vibe</div>
+                <div class="feature-item">Modern Aesthetic</div>
+            </div>
+        </div>
+        <div class="experience-image animate-on-scroll">
+            <img src="https://s3-media0.fl.yelpcdn.com/bphoto/HN-QcMIcNBFhCeiQsd4iTA/o.jpg" alt="H-Bond Coffee Storefront">
+        </div>
+    </section>
+
+    <section id="visit">
+        <div class="visit-container animate-on-scroll">
+            <span class="subtitle">Location & Hours</span>
+            <h2>Visit H-Bond Coffee</h2>
+            
+            <div class="visit-details">
+                <p style="font-weight: 500; color: white;">479B 72nd St, Brooklyn, NY 11209</p>
+                <p>Bay Ridge, Brooklyn</p>
+                <p style="margin-top: 1rem;">(347) 517-4062</p>
+                <p style="margin-top: 1rem; font-size: 0.95rem;">Join us for cozy espresso drinks, lattes, matcha, pastries, and sandwiches.</p>
+            </div>
+
+            <div class="visit-actions">
+                <a href="https://maps.google.com/?q=479B+72nd+St,+Brooklyn,+NY+11209" target="_blank" class="btn btn-primary">Get Directions</a>
+                <a href="tel:3475174062" class="btn btn-ghost">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <div class="footer-logo">H-Bond Coffee.</div>
+            <div class="footer-tagline">Crafted coffee, warm space, Brooklyn character.</div>
+        </div>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
